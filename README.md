@@ -24,6 +24,9 @@ HDMI audio through the standardized QEMU RFB audio extension.
 
 ## Install and enable
 
+The extension requires continuous MJPEG video from OneKVM. The PicoKVM package
+feed omits VNC.
+
 The package name is `onekvm-extension-vnc`. Install it through your OneKVM
 distribution package or image, then manage it with the plugin manager:
 

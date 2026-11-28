@@ -22,6 +22,8 @@ HDMI 音频。
 
 ## 安装与启用
 
+扩展需要 OneKVM 提供连续的 MJPEG 视频流。PicoKVM 软件源不提供 VNC。
+
 软件包名称是 `onekvm-extension-vnc`。请通过 OneKVM 发行版的软件包或镜像
 安装，然后使用插件管理器控制扩展：
 

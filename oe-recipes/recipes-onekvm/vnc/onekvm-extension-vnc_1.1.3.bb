@@ -9,6 +9,10 @@ LIC_FILES_CHKSUM = "\
 "
 PR = "r4"
 
+# The PicoKVM rk-mpp backend supplies JPEG snapshots and H.26x streams.
+# VNC needs a continuous MJPEG stream for both JPEG and framebuffer clients.
+COMPATIBLE_MACHINE:onekvm-picokvm = "^$"
+
 ONEKVM_COMPONENT_GIT_URI ??= "git://github.com/onekvm/onekvm-extension-vnc.git;protocol=https;branch=main"
 ONEKVM_COMPONENT_SRCREV ??= ""
 ONEKVM_LIBVNCSERVER_URI = "git://github.com/LibVNC/libvncserver;protocol=https;branch=master;name=libvncserver;destsuffix=libvncserver"
