@@ -43,7 +43,7 @@ CXXFLAGS:append = " -ffile-prefix-map=${UNPACKDIR}=/usr/src/debug/${PN}/${PV}"
 ONEKVM_EXTENSION_ID = "vnc"
 ONEKVM_EXTENSION_API_VERSION = "2"
 ONEKVM_EXTENSION_MANIFEST_TEMPLATE = "${S}/manifest.json.in"
-RDEPENDS:${PN} += "onekvm-core (>= 0.1.0-r1)"
+RDEPENDS:${PN} += "onekvm-core (>= 0.1.0-r1) onekvm-extension-dedicated-account"
 # The extension host does not accept libjpeg/libopus package dependencies.
 # Bundle these shared libraries inside the extension payload.
 PRIVATE_LIBS:${PN} = "libjpeg.so.62 libopus.so.0"
