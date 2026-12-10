@@ -17,6 +17,7 @@
   },
   "version": "@VERSION@",
   "api_version": 2,
+  "runtime_identity": "dedicated",
   "architecture": "@ARCH@",
   "kind": "protocol",
   "author": "OneKVM",
