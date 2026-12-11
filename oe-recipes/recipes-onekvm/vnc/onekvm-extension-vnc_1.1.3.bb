@@ -60,7 +60,7 @@ PRIVATE_LIBS:${PN}:append = "${@bb.utils.contains('VNC_NE10', '1', ' libNE10.so.
 # Keep bundled libraries out of a directory named lib, otherwise package.bbclass
 # adds an ldconfig postinst and plugin-manager rejects the IPK.
 OECMAKE_RPATH = "${ONEKVM_EXTENSION_ROOT}/runtime"
-INSANE_SKIP:${PN} += "already-stripped"
+FILES:${PN}-dbg += "${ONEKVM_EXTENSION_ROOT}/runtime/.debug"
 
 EXTRA_OECMAKE = "\
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
@@ -72,20 +72,16 @@ EXTRA_OECMAKE = "\
 "
 
 do_install:append() {
-    install -d ${D}${ONEKVM_EXTENSION_ROOT}/runtime
-    jpeg_lib=$(readlink -f ${STAGING_LIBDIR}/libjpeg.so.62)
-    install -m 0755 "$jpeg_lib" ${D}${ONEKVM_EXTENSION_ROOT}/runtime/$(basename "$jpeg_lib")
-    ln -sf "$(basename "$jpeg_lib")" ${D}${ONEKVM_EXTENSION_ROOT}/runtime/libjpeg.so.62
-    opus_lib=$(readlink -f ${STAGING_LIBDIR}/libopus.so.0)
-    install -m 0755 "$opus_lib" ${D}${ONEKVM_EXTENSION_ROOT}/runtime/$(basename "$opus_lib")
-    ln -sf "$(basename "$opus_lib")" ${D}${ONEKVM_EXTENSION_ROOT}/runtime/libopus.so.0
+    private="${RECIPE_SYSROOT}/sysroot-only/onekvm-vnc"
+    runtime="${D}${ONEKVM_EXTENSION_ROOT}/runtime"
+    install -d "$runtime"
+    install -m 0755 "$private/libjpeg.so.62" "$private/libopus.so.0" "$runtime/"
 
-    # RUNPATH on the frontend only covers direct dependencies. Set it on
-    # the copied libopus as well so its NE10 dependency resolves beside it.
-    if ${OBJDUMP} -p "$opus_lib" | awk '$1 == "NEEDED" && $2 == "libNE10.so.10" { found = 1 } END { exit !found }'; then
-        runtime=${D}${ONEKVM_EXTENSION_ROOT}/runtime
-        install -m 0755 ${STAGING_LIBDIR}/libNE10.so.10 "$runtime/libNE10.so.10"
-        ${STAGING_BINDIR_NATIVE}/patchelf --set-rpath '$ORIGIN' "$runtime/$(basename "$opus_lib")"
+    # The private libopus needs a loader path for its own NE10 dependency.
+    opus_dynamic=$(${OBJDUMP} -p "$runtime/libopus.so.0")
+    if printf '%s\n' "$opus_dynamic" | awk '$1 == "NEEDED" && $2 == "libNE10.so.10" { found = 1 } END { exit !found }'; then
+        install -m 0755 "$private/libNE10.so.10" "$runtime/libNE10.so.10"
+        ${STAGING_BINDIR_NATIVE}/patchelf --set-rpath '$ORIGIN' "$runtime/libopus.so.0"
         install -Dm0644 ${S}/LICENSES/Ne10-BSD-3-Clause.txt "$runtime/Ne10-LICENSE"
     fi
 }
