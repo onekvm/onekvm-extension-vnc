@@ -1,6 +1,6 @@
 SUMMARY = "OneKVM VNC protocol extension"
 HOMEPAGE = "https://github.com/onekvm/onekvm-extension-vnc"
-LICENSE = "GPL-2.0-only & GPL-3.0-only"
+LICENSE = "GPL-2.0-only & GPL-3.0-only & IJG & BSD-3-Clause & Zlib"
 ONEKVM_LIBVNCSERVER_SOURCE ?= "${UNPACKDIR}/libvncserver"
 LIC_FILES_CHKSUM = "\
     file://LICENSE;md5=75859989545e37968a99b631ef42722e \
@@ -12,7 +12,6 @@ VNC_NE10 ?= "0"
 VNC_NE10:aarch64 = "1"
 VNC_NE10:armv7a = "${@bb.utils.contains('TUNE_FEATURES', 'neon', '1', '0', d)}"
 VNC_NE10:armv7ve = "${@bb.utils.contains('TUNE_FEATURES', 'neon', '1', '0', d)}"
-LICENSE:append = "${@bb.utils.contains('VNC_NE10', '1', ' & BSD-3-Clause', '', d)}"
 LIC_FILES_CHKSUM:append = "${@bb.utils.contains('VNC_NE10', '1', ' file://LICENSES/Ne10-BSD-3-Clause.txt;md5=8e015b83841aa90699e002f37b1547d9', '', d)}"
 
 PR = "r4"
@@ -72,6 +71,9 @@ do_install:append() {
     runtime="${D}${ONEKVM_EXTENSION_ROOT}/runtime"
     install -d "$runtime"
     install -m 0755 "$private/libjpeg.so.62" "$private/libopus.so.0" "$runtime/"
+    install -m 0644 "$private/README.ijg" "$private/Opus-LICENSE" "$runtime/"
+    install -m 0644 "$private/LICENSE.md" "$runtime/libjpeg-turbo-LICENSE.md"
+    install -m 0644 "${COMMON_LICENSE_DIR}/Zlib" "$runtime/Zlib-LICENSE"
 
     # The private libopus needs a loader path for its own NE10 dependency.
     opus_dynamic=$(${OBJDUMP} -p "$runtime/libopus.so.0")

@@ -94,7 +94,7 @@ configure_file(manifest.json.in manifest.json @ONLY)
 
 install(TARGETS onekvm-protocol-vnc RUNTIME DESTINATION bin)
 install(FILES web/page.json web/vnc.svg DESTINATION web)
-install(FILES NOTICE.icons NOTICE.openbmc DESTINATION .)
+install(FILES LICENSE NOTICE.icons NOTICE.openbmc DESTINATION .)
 install(FILES LICENSES/Papirus-GPL-3.0.txt DESTINATION LICENSES)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/manifest.json" DESTINATION .)
 

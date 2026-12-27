@@ -24,6 +24,9 @@ HDMI audio through the standardized QEMU RFB audio extension.
 
 ## Install and enable
 
+The extension requires continuous MJPEG video from OneKVM. On PicoKVM, use
+an rk-mpp backend that supports MJPEG streaming alongside H.264 or H.265.
+
 The package name is `onekvm-extension-vnc`. Install it through your OneKVM
 distribution package or image, then manage it with the plugin manager:
 
@@ -106,3 +109,7 @@ adaptation scope. Icon provenance is documented in
 This project is licensed under the GNU General Public License v2.0. See
 [`LICENSE`](LICENSE). Bundled or adapted upstream components retain the license
 terms identified by their notice and license files.
+
+This software is based in part on the work of the Independent JPEG Group.
+The package includes the libjpeg-turbo and Opus license texts in `runtime/`,
+along with the Ne10 license on platforms that require it.
