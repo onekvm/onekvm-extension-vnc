@@ -22,7 +22,8 @@ HDMI 音频。
 
 ## 安装与启用
 
-扩展需要 OneKVM 提供连续的 MJPEG 视频流。PicoKVM 软件源不提供 VNC。
+扩展需要 OneKVM 提供连续的 MJPEG 视频流。PicoKVM 需使用支持 MJPEG 与
+H.264 或 H.265 同时出流的 rk-mpp 后端。
 
 软件包名称是 `onekvm-extension-vnc`。请通过 OneKVM 发行版的软件包或镜像
 安装，然后使用插件管理器控制扩展：
@@ -93,3 +94,6 @@ ctest --test-dir build --output-on-failure
 本项目使用 GNU General Public License v2.0，完整条款见
 [`LICENSE`](LICENSE)。打包或改编的上游组件继续使用其声明文件和许可证
 文件中标明的条款。
+
+本软件部分基于 Independent JPEG Group 的工作。软件包的 `runtime/` 目录包含
+libjpeg-turbo 和 Opus 的许可证。需要 Ne10 的平台也包含对应的许可证。
