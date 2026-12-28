@@ -23,8 +23,9 @@ jobs:
       architectures: '["riscv64_c906","aarch64_cortex-a53","arm_cortex-a7t2hf-neon-vfpv4"]'
 
   oe-x86:
-    uses: onekvm/onekvm-actions/.github/workflows/oe-x86-integration.yml@26d0833bd52f7a937a6ba943febe5289f607ccb3
+    uses: onekvm/onekvm-actions/.github/workflows/oe-x86-integration.yml@e3b9b4ec474cada782bb43ff0e46ca6788b73280
     with:
       mode: extension
       extension_id: vnc
+      recipes: onekvm-extension-vnc json-c
       test_package: true
