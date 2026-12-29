@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-ipk:
+    uses: onekvm/onekvm-actions/.github/workflows/build-extension.yml@v0.2-preview
+    with:
+      extension_id: vnc
+      # The QEMU job builds the x86 package from the same checkout.
+      architectures: '["riscv64_c906","aarch64_cortex-a53","arm_cortex-a7t2hf-neon-vfpv4"]'
+
+  oe-x86:
+    uses: onekvm/onekvm-actions/.github/workflows/oe-x86-integration.yml@22714316e51c3812ac13d779f302bb81b187ff68
+    with:
+      mode: extension
+      extension_id: vnc
+      recipes: onekvm-extension-vnc json-c
+      test_package: true
